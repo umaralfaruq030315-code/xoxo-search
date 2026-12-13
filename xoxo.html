@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: sans-serif; background: orange; text-align: center; }
+#chat { background: white; height: 500px; overflow: auto; padding: 10px; text-align: left; }
+.bubble { background: #d4ffd4; padding: 8px; margin: 5px; border-radius: 15px; }
+input { width: 50%; padding: 15px; border-radius: 1000px; border: 3px solid black; font-size: 16px; }
+button { padding: 15px; border-radius: 100px; background: green; color: white; border: none; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h2>XOXO - Search</h2>
+
+<input id="input" placeholder="Enter the website name">
+<button onclick="cari()">SEARCH</button>
+<br><br>
+
+<div id="chat"><div class='bubble'>Search the website</div></div>
+
+<script>
+function cari(){
+  let ketik = document.getElementById("input").value.toLowerCase();
+  let jawab = "";
+
+  if(ketik == ""){
+    jawab = "ENTER THE WEBSITE FIRST!!!"
+  } else if(ketik == "xoxo"){
+    jawab = "XOXO SEARCH IS HERE!"
+  } else if(ketik == "wikipedia"){
+    jawab = "https://www.wikipedia.org"
+  } else if(ketik == "windows xp"){
+    jawab = "https://win32.run"
+  } else if(ketik == "stupid xoxo"){
+    jawab = "DID YOU CALL ME A STUPID?!"
+  } else if(ketik == "fucking xoxo"){
+    jawab = "I WILL CALL POLICE!!!"
+  } else {
+    jawab = "https://www." + ketik + ".com"
+  }
+
+  document.getElementById("chat").innerHTML += "<div class='bubble'>Search: " + ketik + "</div><div class='bubble'>URL: " + jawab + "</div>";
+  document.getElementById("input").value = "";
+}
+</script>
+
+</body>
+</html>
