@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Xoxo Search URL",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Xoxo",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "/"
+}
