@@ -22,7 +22,7 @@ button { padding: 15px; border-radius: 100px; background: green; color: white; b
 
 <script>
 function cari(){
-  let ketik = document.getElementById("input").value.toLowerCase();
+  let ketik = document.getElementById("input").value.trim().toLowerCase();
   let jawab = "";
 
   if(ketik == ""){
@@ -33,15 +33,19 @@ function cari(){
     jawab = "https://www.wikipedia.org"
   } else if(ketik == "windows xp"){
     jawab = "https://win32.run"
-  } else if(ketik == "stupid xoxo"){
-    jawab = "DID YOU CALL ME A STUPID?!"
-  } else if(ketik == "fucking xoxo"){
-    jawab = "I WILL CALL POLICE!!!"
+  } else if(ketik == "f-droid"){
+    jawab = "https://f-droid.org"
+  } else if(ketik == "scratch coding"){
+    jawab = "https://scratch.mit.edu"
   } else {
     jawab = "https://www." + ketik + ".com"
   }
 
-  document.getElementById("chat").innerHTML += "<div class='bubble'>Search: " + ketik + "</div><div class='bubble'>URL: " + jawab + "</div>";
+  let tampil = jawab;
+if(jawab.startsWith("https")){
+  tampil = '<a href="' + jawab + '" target="_blank">' + jawab + '</a>';
+}
+document.getElementById("chat").innerHTML = "<div class='bubble'>URL: " + tampil + "</div>";;
   document.getElementById("input").value = "";
 }
 </script>
